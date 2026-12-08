@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.sandersonajalg/concert-setlists-mcp",
+  "title": "Concert Setlists",
+  "description": "Unofficial MCP server for the setlist.fm API: concert setlists for Claude and other AI agents",
+  "websiteUrl": "https://sandersonajalg.dev/setlist-fm-mcp/",
+  "repository": {
+    "url": "https://github.com/sander24/concert-setlists-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "concert-setlists-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SETLISTFM_API_KEY",
+          "description": "Your setlist.fm API key (request one in your setlist.fm account settings)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
