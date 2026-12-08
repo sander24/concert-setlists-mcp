@@ -137,6 +137,9 @@ def get_setlists_by_artist_name(
     (tour history, recent or upcoming shows, cities or countries visited). It is much
     smaller and lets you scan many pages cheaply. Use the default (false) when you need
     the songs that were played.
+
+    The data comes from setlist.fm, which requires attribution: credit setlist.fm as
+    the source in your answer and link the artist's setlist.fm page (`artist.url`).
     """
     result = _get_setlists_by_artist_name(artist_name, page, year, country_code)
     if result is None:
