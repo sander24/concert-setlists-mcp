@@ -5,6 +5,8 @@ answer questions about concerts using [setlist.fm](https://www.setlist.fm/) data
 *"What did Tame Impala play on their last tour?"*, *"Which countries did The National
 play in in 2025?"*
 
+This is an unofficial project, not affiliated with or endorsed by setlist.fm.
+
 It exposes one tool, `get_setlists_by_artist_name`, built on the
 [setlist.fm REST API](https://api.setlist.fm/docs/1.0/index.html), plus an eval suite
 that measures how well Claude uses it.
@@ -206,4 +208,5 @@ The code in this repository is released under the [MIT License](LICENSE),
 The license covers the code only, not setlist.fm data. Setlist data belongs to
 setlist.fm and its licensors, and using the API requires your own API key and is
 governed by the [setlist.fm Terms of Use](https://www.setlist.fm/help/terms), which
-allow non-commercial use only and require attribution to setlist.fm.
+allow non-commercial use only and require attribution to setlist.fm. setlist.fm is a
+trademark of its owner; this project is not affiliated with or endorsed by setlist.fm.
