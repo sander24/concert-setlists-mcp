@@ -68,7 +68,7 @@ def log_tool_call(func: Callable[..., Any]) -> Callable[..., Any]:
 
 
 mcp = MCPServer(
-    "setlist-fm",
+    "concert-setlists",
     instructions="Look up concert setlists from setlist.fm.",
 )
 

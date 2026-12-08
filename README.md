@@ -1,4 +1,4 @@
-# setlist.fm MCP server
+# concert-setlists-mcp
 
 An [MCP](https://modelcontextprotocol.io/) server that lets Claude (or any MCP client)
 answer questions about concerts using [setlist.fm](https://www.setlist.fm/) data:
@@ -7,6 +7,8 @@ play in in 2025?"*
 
 This is an unofficial project, not affiliated with or endorsed by setlist.fm.
 
+<!-- mcp-name: dev.sandersonajalg/concert-setlists-mcp -->
+
 It exposes one tool, `get_setlists_by_artist_name`, built on the
 [setlist.fm REST API](https://api.setlist.fm/docs/1.0/index.html), plus an eval suite
 that measures how well Claude uses it.
@@ -14,7 +16,7 @@ that measures how well Claude uses it.
 Main result: adding year and country filters to the tool cut the cost per answer by 56%,
 tool calls by 52% and median latency by 43%, with no loss in correctness. It was measured
 with an eval suite, a decision rule committed before the change, and an LLM judge checked
-against hand labels ([write-up](evals/README.md#experiment-v1-year-and-country-filters)).
+against hand labels ([write-up](https://github.com/sander24/concert-setlists-mcp/blob/main/evals/README.md#experiment-v1-year-and-country-filters)).
 
 ## The tool
 
@@ -38,8 +40,43 @@ The result contains:
 
 ## Quick start
 
-Requires Python 3.10+ and a setlist.fm API key (request one in your setlist.fm account
-settings).
+You need a setlist.fm API key (request one in your setlist.fm account settings) and
+[uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the server
+from PyPI without a separate install step.
+
+### Use it in Claude Desktop
+
+Add the server to `~/Library/Application Support/Claude/claude_desktop_config.json`
+(**Settings → Developer → Edit Config**):
+
+```json
+{
+  "mcpServers": {
+    "concert-setlists": {
+      "command": "uvx",
+      "args": ["concert-setlists-mcp"],
+      "env": { "SETLISTFM_API_KEY": "your-api-key" }
+    }
+  }
+}
+```
+
+If Claude Desktop can't find `uvx`, use its full path as the command (`which uvx` shows
+it). Quit Claude Desktop completely (Cmd+Q), reopen it, and ask something like
+*"Where did Vennaskond play their last three concerts?"*
+
+### Use it in Claude Code
+
+```bash
+claude mcp add concert-setlists -e SETLISTFM_API_KEY=your-api-key -- uvx concert-setlists-mcp
+```
+
+Installed this way, the server keeps its cache and call log in
+`~/.cache/concert-setlists-mcp/`.
+
+### Run it from source
+
+To change the server or run the evals, work from a clone instead (Python 3.10+):
 
 ```bash
 git clone https://github.com/sander24/concert-setlists-mcp.git
@@ -49,38 +86,19 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 cp .env.example .env    # then put your key in SETLISTFM_API_KEY
+python try_client.py "Tame Impala"    # checks the client without involving MCP
 ```
 
-Check that the client works without involving MCP:
+Then point your MCP client at the clone, using absolute paths: in Claude Desktop,
+`"command": "/path/to/concert-setlists-mcp/.venv/bin/python"` and
+`"args": ["/path/to/concert-setlists-mcp/server.py"]`; in Claude Code,
 
 ```bash
-python try_client.py "Tame Impala"
+claude mcp add concert-setlists -- /path/to/concert-setlists-mcp/.venv/bin/python /path/to/concert-setlists-mcp/server.py
 ```
 
-### Use it in Claude Desktop
-
-Add the server to `~/Library/Application Support/Claude/claude_desktop_config.json`
-(**Settings → Developer → Edit Config**), using absolute paths:
-
-```json
-{
-  "mcpServers": {
-    "setlist-fm": {
-      "command": "/path/to/concert-setlists-mcp/.venv/bin/python",
-      "args": ["/path/to/concert-setlists-mcp/server.py"]
-    }
-  }
-}
-```
-
-Quit Claude Desktop completely (Cmd+Q), reopen it, and ask something like *"Where did
-Vennaskond play their last three concerts?"*
-
-### Use it in Claude Code
-
-```bash
-claude mcp add setlist-fm -- /path/to/concert-setlists-mcp/.venv/bin/python /path/to/concert-setlists-mcp/server.py
-```
+From a clone, the key comes from `.env`, and the cache and call log stay in the repo
+(`.cache/`, `logs/`).
 
 ## Live smoke test
 
@@ -114,7 +132,7 @@ about one year or one country means paging through an artist's whole history. Wi
 filter, the tool uses setlist.fm's setlist search instead, so only matching shows come
 back. The change was tested as an eval experiment against the version without filters
 and cut the cost per answer by 56% with no loss in correctness
-([write-up](evals/README.md#experiment-v1-year-and-country-filters)).
+([write-up](https://github.com/sander24/concert-setlists-mcp/blob/main/evals/README.md#experiment-v1-year-and-country-filters)).
 
 **Caching and retries, because API quota is the real constraint.** setlist.fm keys are
 rate-limited per second and per day. Responses are cached on disk (SQLite via
@@ -167,7 +185,7 @@ per case):
 The weak spot is exact counting over many setlists: in the Mogwai failures the model had
 every show and still miscounted one song. Eight cases is a starting point, not a benchmark.
 
-[evals/README.md](evals/README.md) has the full record: the baseline, the v1 experiment
+[evals/README.md](https://github.com/sander24/concert-setlists-mcp/blob/main/evals/README.md) has the full record: the baseline, the v1 experiment
 and its decision rule, per-case numbers, the check of the LLM judge against hand labels,
 and how to run the evals and add cases.
 
@@ -205,7 +223,7 @@ python evals/run_evals.py
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE),
+The code in this repository is released under the [MIT License](https://github.com/sander24/concert-setlists-mcp/blob/main/LICENSE),
 © 2026 Sander Sõnajalg.
 
 The license covers the code only, not setlist.fm data. Setlist data belongs to
