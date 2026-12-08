@@ -10,3 +10,4 @@ logs/
 evals/results/*/tool_calls.jsonl
 evals/results/*/tool_calls.jsonl.*
 evals/results/*/traces/
+dist/

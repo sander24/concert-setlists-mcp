@@ -3,7 +3,7 @@
 Measures whether Claude uses the setlist.fm MCP tool well: given a real question, does
 it call the tool with the right arguments, and is its answer correct?
 
-Each case runs the question through Claude with the tools from `server.py` (the real MCP
+Each case runs the question through Claude with the tools from `concert_setlists_mcp/server.py` (the real MCP
 server, over stdio), loops until Claude answers, then grades it:
 
 | Metric | How it's graded | What it checks |

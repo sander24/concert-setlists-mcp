@@ -16,18 +16,23 @@ from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from .paths import DEFAULT_CACHE_PATH, ENV_FILE
+
 logger = logging.getLogger(__name__)
 
-load_dotenv(Path(__file__).resolve().parent / ".env")
+if ENV_FILE is not None:
+    load_dotenv(ENV_FILE)
 API_KEY = os.environ.get("SETLISTFM_API_KEY")
 if not API_KEY:
-    raise RuntimeError("SETLISTFM_API_KEY is not set. Copy .env.example to .env and add your key.")
+    raise RuntimeError(
+        "SETLISTFM_API_KEY is not set. Set it in the MCP client's server config "
+        "(or, in a repo checkout, copy .env.example to .env and add your key)."
+    )
 
 BASE_URL = "https://api.setlist.fm/rest/1.0"
 # SETLISTFM_CACHE_PATH points at another cache file (e.g. a throwaway one for the smoke test).
-CACHE_PATH = Path(
-    os.environ.get("SETLISTFM_CACHE_PATH", Path(__file__).resolve().parent / ".cache" / "setlistfm")
-)
+CACHE_PATH = Path(os.environ.get("SETLISTFM_CACHE_PATH", DEFAULT_CACHE_PATH))
+CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 session = requests_cache.CachedSession(
     str(CACHE_PATH),

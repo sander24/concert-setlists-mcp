@@ -42,8 +42,8 @@ Requires Python 3.10+ and a setlist.fm API key (request one in your setlist.fm a
 settings).
 
 ```bash
-git clone https://github.com/sander24/setlist-fm-mcp.git
-cd setlist-fm-mcp
+git clone https://github.com/sander24/concert-setlists-mcp.git
+cd concert-setlists-mcp
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -66,8 +66,8 @@ Add the server to `~/Library/Application Support/Claude/claude_desktop_config.js
 {
   "mcpServers": {
     "setlist-fm": {
-      "command": "/path/to/setlist-fm-mcp/.venv/bin/python",
-      "args": ["/path/to/setlist-fm-mcp/server.py"]
+      "command": "/path/to/concert-setlists-mcp/.venv/bin/python",
+      "args": ["/path/to/concert-setlists-mcp/server.py"]
     }
   }
 }
@@ -79,7 +79,7 @@ Vennaskond play their last three concerts?"*
 ### Use it in Claude Code
 
 ```bash
-claude mcp add setlist-fm -- /path/to/setlist-fm-mcp/.venv/bin/python /path/to/setlist-fm-mcp/server.py
+claude mcp add setlist-fm -- /path/to/concert-setlists-mcp/.venv/bin/python /path/to/concert-setlists-mcp/server.py
 ```
 
 ## Live smoke test
@@ -194,8 +194,11 @@ python evals/run_evals.py
 
 | Path | What it is |
 |---|---|
-| `server.py` | MCP server: the tool definition, compact mode, call logging |
-| `setlist_fm_client.py` | setlist.fm API client: requests, caching, retries |
+| `concert_setlists_mcp/server.py` | MCP server: the tool definition, compact mode, call logging |
+| `concert_setlists_mcp/setlist_fm_client.py` | setlist.fm API client: requests, caching, retries |
+| `concert_setlists_mcp/paths.py` | Where `.env`, the cache and logs live (repo checkout vs. installed package) |
+| `server.py` | Starts the server from a repo checkout (what the configs above point at) |
+| `pyproject.toml` | Package metadata; installed, the server runs as `concert-setlists-mcp` |
 | `try_client.py` | Console script for trying the client by hand |
 | `smoke_test.py` | Live check of the MCP server against the real setlist.fm API |
 | `evals/` | Eval runner, cases, ground-truth helper, results |

@@ -16,7 +16,7 @@ from pathlib import Path
 
 EVALS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(EVALS_DIR.parent))
-from setlist_fm_client import get_setlists_by_artist_name  # noqa: E402
+from concert_setlists_mcp.setlist_fm_client import get_setlists_by_artist_name  # noqa: E402
 
 
 def main() -> None:
