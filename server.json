@@ -3,7 +3,7 @@
   "name": "dev.sandersonajalg/concert-setlists-mcp",
   "title": "Concert Setlists",
   "description": "Unofficial MCP server for the setlist.fm API: concert setlists for Claude and other AI agents",
-  "websiteUrl": "https://sandersonajalg.dev/setlist-fm-mcp/",
+  "websiteUrl": "https://sandersonajalg.dev/concert-setlists-mcp/",
   "repository": {
     "url": "https://github.com/sander24/concert-setlists-mcp",
     "source": "github"

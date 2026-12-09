@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://sandersonajalg.dev/setlist-fm-mcp/"
+Homepage = "https://sandersonajalg.dev/concert-setlists-mcp/"
 Repository = "https://github.com/sander24/concert-setlists-mcp"
 
 [project.scripts]
