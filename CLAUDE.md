@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`concert-setlists-mcp`: an unofficial MCP server (stdio) exposing one tool, `get_setlists_by_artist_name`, over the setlist.fm REST API, plus an eval suite measuring how well Claude uses it. Published on PyPI and the MCP Registry as `concert-setlists-mcp` (registry name `dev.sandersonajalg/concert-setlists-mcp`). The local folder is still named `setlist-fm-mcp` on purpose.
+`concert-setlists-mcp`: an unofficial MCP server (stdio) exposing one tool, `get_setlists_by_artist_name`, over the setlist.fm REST API, plus an eval suite measuring how well Claude uses it. Published on PyPI and the MCP Registry as `concert-setlists-mcp` (registry name `dev.sandersonajalg/concert-setlists-mcp`). Claude Desktop runs the published package via `uvx concert-setlists-mcp` (key passed in the config's `env`), not this checkout.
 
 ## Commands
 
